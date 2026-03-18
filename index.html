@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오렌지카드 모작</title>
+    <!-- My CSS -->
+    <link rel="stylesheet" href="style.CSS" />
+    <!-- Swiper link -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+  </head>
+  <body>
+    <!-- Mark up -->
+    <!-- top_section area -->
+    <section class="top_section">
+      <header class="header">
+        <div class="logo_box">
+          <h3>
+            <a href="#"></a>
+          </h3>
+        </div>
+        <nav class="nav_box">
+          <ul>
+            <li>
+              <a href="#" onclick="return false;">오렌지카드 소개</a>
+              <ul>
+                <li>
+                  <a href="#" onclick="return false;">오렌지카드/포인트</a>
+                </li>
+                <li><a href="#" onclick="return false;">티티소개</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#" onclick="return false;">제휴혜택</a>
+              <ul>
+                <li><a href="#" onclick="return false;">제휴카드</a></li>
+                <li><a href="#" onclick="return false;">제휴서비스</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#" onclick="return false;">이벤트</a>
+              <ul>
+                <li><a href="#" onclick="return false;">진행이벤트</a></li>
+                <li><a href="#" onclick="return false;">종료이벤트</a></li>
+                <li><a href="#" onclick="return false;">당첨자발표</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#" onclick="return false;">고객센터</a>
+              <ul>
+                <li><a href="#" onclick="return false;">공지사항</a></li>
+                <li><a href="#" onclick="return false;">FAQ</a></li>
+                <li><a href="#" onclick="return false;">1:1문의</a></li>
+                <li><a href="#" onclick="return false;">서비스약관</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+        <div class="side_box">
+          <div class="login_box">
+            <a href="#" onclick="return false;">로그인</a>
+          </div>
+          <span></span>
+          <div class="join_box">
+            <a href="#" onclick="return false;">회원가입</a>
+          </div>
+        </div>
+        <div class="bg_container"></div>
+      </header>
+      <div class="title_text scroll_reveal">
+        <h3 class="text_line">
+          <span></span>
+          고객을 위한 특권
+        </h3>
+        <h2 class="text_line">오렌지카드</h2>
+        <p class="text_p_1 text_line">
+          적립은 빠르게, 가까운 충전소 찾기는 쉽게.
+        </p>
+        <p class="text_p_2 text_line">
+          APP회원 전용 특별 이벤트도 준비되어 있어요.
+        </p>
+      </div>
+      <div class="icon_container scroll_reveal">
+        <article class="ally_icons text_line">
+          <a href="#" class="google_icon" onclick="return false;">
+            <img
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAMAAADQmBKKAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAABmUExURUdwTFN+4N5mNTSoUjaoU+lDNOtDNfC0C/aRHDenVjWoVOpENfy9BfBmKfu8BT2Rv/y9BPu8BPu8BEKF9DSoU+pDNfu8BDqYntBNU+1TLkCJ45VklkyrSTaibVmsRKtcfYFtrVqqTiKttSoAAAATdFJOUwD9EGjbfOf9IiSguttBY/elgL9WO9j5AAACU0lEQVR42u3Zi3KbMBCFYZVgrobEXqG6btok7/+SwakvGNBKdMyRJrP/E3wjzoDiKCVJkiRJkiRJkiRJkiSpskq11tVTGQcnqfSlKEhlqm+lT3F5YiBVelwV9LmVeqaQpGoOFPK5Pf/RcZHoaBGFem5kF4UhEScK8dyIFQUg0Vd2kU7LECDmjNBTInKeUf/NDQBizwg5Jbr2U7OkEg5yiFBTIn8R5vpGS0SIKdEiEYBEC0WrT4kWi1Ym0X+I0hYJcotec7NtgSCXqPf0vRQ4EC/651mPRAtFV48x2x0MZBcNPCdSiwLZRPeeE6kAgeZFE88KU6IFojlP3w4DmoosngdPyQ6iZ0/PY6dEviLOY0xeIEBD0V/W01cgQDeR02P2ENBF5PYY00BAdPT1mBcM6CTy8pgtCETHDy+PMSjQ+y8TFei96/xEoEfWe3pRPKP+8viJWgTod9f5iraIF+PV4yFCfDoGHqeoBXxc7zy8CHL9GHkYUQ65oE08VtEuQVxhZzzzoj3mkj/rmRHtG6UQIItnLMpRfyhaPX03Uf7Y8TAgznMT4X5seOs6t+jx47GCXJ6TCPmDldvTZW2iYCAPz2ZFzgTk9tSFUjjQwclplMKBfrg82Qb7r4WDi5MoJMh1PmuPZwI6BB7PCMSfT4biXEGsBzOeOxDrQXLOIM4D2vIdiPHUjVJwkN2DeBFOQVZPhh3PBWT1oMdzzubBj+fcJvSLcFwTzXjsRxSUo1SSRbHlQUUWx3gGZ7QJ+SK0kOo6y+rA45EkSZIkSZIkSZIkSZK+f5+vGy/VBgI9pAAAAABJRU5ErkJggg=="
+              alt="#"
+            />
+            Google Play
+          </a>
+          <a href="#" class="apple_icon" onclick="return false;">
+            <img
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQBAMAAAAVaP+LAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAhUExURUdwTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC30bcMAAAAKdFJOUwDlIELEaKOJEDDX+Q79AAACMElEQVRo3u2YPU8CQRCGVw7ksAKNiFcpxo9QaSw0VGJUkqswUhgr0Y5KI4WhMjYmVtR0pwfG+ZUed4hocrs7txMa5+2uuCc7s/O1IwSLxWKxWP9SVqdIwnlxYUjByThAAkq5APBBADoPODAw52RHHHg3B3VDUN6Ykws5cG0MWo9Au8agdsjxzO8+OpD5pc1TuagSWbZmDLqiiiI3BN2Zgxyi/LBDD5kHkbBGoEdBAvJuKWpaqnB2SVq0y+WnRP9tdgqF+sTF9kEtsLB+iL+qZhTOY+dYrShNAOss+378IxRHmbHtfH/CEg60N/kR/IuNJkzpBtXEIF6Y5LVdCQhW0aU17kg9mgMBLOK6WLwGuEIWb5puIUg5ctAxstbHydfOuIocVEK2Q/N4TBFdmcjIQfptMi0H6WfagpSDmCOrUhCi38rjGjG1dYl8LeSp36ACITq3PGV7+iCqMJoViMy0BpWzyUBHgqiulahAZEnrU5URRI68ApG356iKv6I/6se2oovozyKKvobokIoZApZpijbiXVJVgTzNzE2rQLrhnVWCNNutrfK2dua2VaA8lbd1y6TK257uFGkpQPqbLarJX/SpWpI8khDrH3kkfQqiuo1ZkmQpLl9l2xvqcdynsUxWuH2BU9c8GuX5pv8yVrgbv9j6ebJ7J7VEg9afN7v3EMRNrplsMzIVlMPx9LEVmjpMtIsM/vVOJ2GcaQGsJNzY5fZ/HeB5R7BYLBaLxWKxZq4vIVESU/mfVpsAAAAASUVORK5CYII="
+              alt="#"
+            />
+            App Store
+          </a>
+        </article>
+      </div>
+      <div class="character_container">
+        <article class="character_1">
+          <img
+            src="https://www.e1orangecard.com/_nuxt/img-titi.C-BoomUs.png"
+            alt="#"
+          />
+        </article>
+      </div>
+      <div class="balloon_container">
+        <div class="balloons">
+          <article class="balloon balloon_1">
+            <img
+              src="https://www.e1orangecard.com/_nuxt/coin-3.gEQs8t5Z.png"
+              alt="#"
+            />
+          </article>
+          <article class="balloon balloon_2">
+            <img
+              src="https://www.e1orangecard.com/_nuxt/coin-2.CIH1HwZf.png"
+              alt="#"
+            />
+          </article>
+          <article class="balloon balloon_3">
+            <img
+              src="https://www.e1orangecard.com/_nuxt/coin-1.Bnx2ccMG.png"
+              alt="#"
+            />
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- main area -->
+    <main class="main_board middle_section">
+      <!-- main)section_1 -->
+      <section class="section_1">
+        <div class="point_box">
+          <article class="point_text scroll_reveal">
+            <h4 class="point_h4_1 text_line">충전할 때 마다</h4>
+            <h4 class="point_h4_2 text_line">포인트가 차곡차곡 쌓여요</h4>
+            <p class="point_p_1 text_line">첫 충전 시 500P</p>
+            <p class="point_p_2 text_line">우수회원 1,000원당 6P</p>
+            <p class="point_p_3 text_line">일반회원 1,000원당 3P</p>
+            <div class="point_link_box text_line">
+              <a href="#" onclick="return false;">오렌지카드란?</a>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="currentColor"
+              >
+                <path d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z" />
+              </svg>
+            </div>
+          </article>
+          <article class="point_img">
+            <img
+              src="https://www.e1orangecard.com/_nuxt/cash.CBcVD7Ll.png"
+              alt="#"
+            />
+          </article>
+        </div>
+      </section>
+      <!-- main)section_2 -->
+      <section class="section_2">
+        <div class="cash_box">
+          <article id="cash_overwraps">
+            <div class="overwrap_container1">
+              <div><img src="images/card-1.png" alt="#" /></div>
+              <div><img src="images/card-2.png" alt="#" /></div>
+              <div><img src="images/card-3.png" alt="#" /></div>
+              <div><img src="images/card-4.png" alt="#" /></div>
+              <div><img src="images/card-5.png" alt="#" /></div>
+              <div><img src="images/card-6.png" alt="#" /></div>
+              <div><img src="images/card-1.png" alt="#" /></div>
+              <div><img src="images/card-2.png" alt="#" /></div>
+              <div><img src="images/card-3.png" alt="#" /></div>
+              <div><img src="images/card-4.png" alt="#" /></div>
+              <div><img src="images/card-5.png" alt="#" /></div>
+              <div><img src="images/card-6.png" alt="#" /></div>
+            </div>
+          </article>
+          <article class="cash_text scroll_reveal">
+            <h4 class="cash_h4_1 text_line">신용/체크카드로</h4>
+            <h4 class="cash_h4_2 text_line">적립과 할인을 한번에</h4>
+            <div class="cash_link_box text_line">
+              <a href="#" onclick="return false;">제휴카드 알아보기</a>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="currentColor"
+              >
+                <path d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z" />
+              </svg>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- main)section_3 -->
+      <section class="section_3">
+        <div class="membership_box">
+          <article id="membership_overwraps">
+            <h3 class="overwrap_container2">
+              <div><img src="images/card-2-1.png" alt="#" /></div>
+              <div><img src="images/card-2-2.png" alt="#" /></div>
+              <div><img src="images/card-2-3.png" alt="#" /></div>
+              <div><img src="images/card-2-4.png" alt="#" /></div>
+              <div><img src="images/card-2-5.png" alt="#" /></div>
+              <div><img src="images/card-2-6.png" alt="#" /></div>
+              <div><img src="images/card-2-1.png" alt="#" /></div>
+              <div><img src="images/card-2-2.png" alt="#" /></div>
+              <div><img src="images/card-2-3.png" alt="#" /></div>
+              <div><img src="images/card-2-4.png" alt="#" /></div>
+              <div><img src="images/card-2-5.png" alt="#" /></div>
+              <div><img src="images/card-2-6.png" alt="#" /></div>
+            </h3>
+          </article>
+          <article class="membership_text scroll_reveal">
+            <h4 class="membership_h4_1 text_line">E1 충전소는 물론,</h4>
+            <h4 class="membership_h4_2 text_line">제휴 가맹점에서</h4>
+            <h4 class="membership_h4_3 text_line">현금처럼 사용할 수 있어요</h4>
+            <div class="membership_link_box text_line">
+              <a href="#" onclick="return false;">가맹점 알아보기</a>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="currentColor"
+              >
+                <path d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z" />
+              </svg>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- main)section_4 -->
+      <section class="section_4">
+        <div class="alternative_box">
+          <article class="alternative_item scroll_reveal">
+            <h4 class="alternative_h4_1 text_line">오렌지 포인트를 사용하는</h4>
+            <h4 class="alternative_h4_2 text_line">더 많은 방법이 있어요</h4>
+            <div class="alternative_link_box text_line">
+              <span>
+                <img
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABIBAMAAACnw650AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAASUExURUdwTIaPl4WPl4ePl4WOloWOlpi85WsAAAAFdFJOUwDAnh9Rkp0SsQAAAIBJREFUSMft1TEKgDAMQNFir1B3UbIXPUEHD9Bg738Vt9pAokFxKfmTLY/ilDhn/VIqTYE3QyFNLNopOlgEFCGLRoqygHCugYjidfASItcgIDRkyJCh7lGWT81gXbbaKk5f1RzXo5AUKPpnlJsP+SV3+xLQf8L3S1G1XlWL2vraCY6tbgyRCBgbAAAAAElFTkSuQmCC"
+                  alt="#"
+                />
+              </span>
+              <h6>모바일 앱에서 사용 가능합니다.</h6>
+            </div>
+            <div class="alternative_img_container_box text_line">
+              <div
+                class="alternative_img_container alternative_img_container_1"
+              >
+                <div class="alternative_img">
+                  <img
+                    src="data:image/png;base64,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"
+                    alt="#"
+                  />
+                  <h3>오렌지 포인트몰</h3>
+                </div>
+                <div class="alternative_img">
+                  <img
+                    class="alternative_img_2"
+                    src="data:image/png;base64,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"
+                    alt="#"
+                  />
+                  <h3>희망충전 포인트기부</h3>
+                </div>
+              </div>
+              <div
+                class="alternative_img_container alternative_img_container_2"
+              >
+                <div class="alternative_img">
+                  <img
+                    class="alternative_img_3"
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsBAMAAACLU5NGAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAnUExURUdwTI7GP43HP4/IQI3GP47HQo7GP////43GP////8bin5zOWNXruEXRBDYAAAAIdFJOUwDjoB2ATcSQzkGFUAAABVRJREFUeNrtnc1u20YQxymRVNP2YseJwd5iNQ1yJGMr8FGOP8BjXEuGjknsGnyBotfQlYQt+gBBgN6LurfeWr9Bn6pQrcj8WO4ulzOEgPz/txCr8OeZ2dnZXWLXcSAIgiAIgiAIgiAIgiDo89LueDzeNWvqDsbjszaY3NGOWGj7ONS23XsWLJrOn77mphol4pPmh+qm/sGqqfghZDVV5k2LlylNFWSbzhkN5icir8emVEKkh61RKbj2Sk3Ft61RCbElb+sFkrYs9nJjIdNQ2lb2F4iUI75OpVQilfWxA3nbOX1/fCEqNDMKrDs9IndhUPWqshvlLmQJ+7jyTeK62DaqbpvSutETCl0YG7ay59IbqxTJkaqtoOyNXeWb8uZSGkvaQ3iMVTDXqbqtCNuJrIWeGBtLiJ/JsCY6rKlpZFF2Rq0BsrkrETVMSxrwD4/HyxK1HMiFtvOj8egkqDQtoQ+XRWm+nlp5Jt85Lv9/7O9weDHvw+mnxOPnHr9ZtpVXr+f6oqNZP5yGFc/vnnUqasRz+r4YVWWoqJy9sz68rspm19Shlebs7z4vDnZ+pa+ybWmCK6gclL2iF6PqMj9bRlMEl1vhlqLPXuf/XTJJVOofVBH/RNUb3uT74ZaiQ1PEfO8+3pVj+DTXDyXxE5FWEQ9UJVw3BzJR1i8eaVfcV1Vw2bJ96GqiOlGY3T4/pJqkNvM04576f7LFkr4qk6nm+5qS/T5KKSvTma5wTTQlqEdZocbqbt3TlIXsWDNdtr3XhqZuC7ljSz79kL+2QxlbE83LIlMf3v8BKWneunA0fVHtQ1dQ5q2OLjknhjPniLSa7wqNufZLs1m5VQPSMdHTLed5ZhPUmLhqFoqCSzqNlE4Ez6lnitnYeRQapIhQQ0WzapObJsrsFWmW4YpUFPmhOLzMz3TBVY4c/4BhLamYmEr7N4Xxp1SpjwKTtNZ4dSv9rgD2XJW1Rm+ZVrjKw0t6mdu2m1RGzuBVYjo0Nfbi3dvfHa32OnuyyHEHo/6meXlBuka5eXXV7/ef5frE4sHV24B/DVy7SFlHdIuUuiXdOqLcj/LW0liE5qLdXfEDIqwL0s0V5yUN1dQhVrxu8S5Z+rOlGjrkIggvlj10P2loK64vDhr5ke/7DPfAnmrO+WHS97YBdhk6nPJPbKC2Dx1uDWqDbR+zgOyOXvWz2qkZVbkfPz2iCTL3JBC0enjWVrb69fafm5t/b/68vW0ngxnm0F8+LvWbmcEacrmGmb0uVsPdqFPBhNXomynjYrk2VqOPbWI+rAZza/OZhQXWFr+xbLCsJxtuwIllvQfbEaxYU3YfWmFZerGGD62wLL3YFcxYdouVETeW3Zb1hBvLLrgSbiyr8doV7Fg2Me/zY22wDojWWDZLcD1+rNl6Yk15R8Q2sR7wY10DC1jAAhawgAUsYAELWMACFrCABSxgrSnW17c19PcKq86v/rLA+vIjuz4AC1jAAhawgAUsYAELWGb66qaG/lgVzXV+9TtmPsACFrCABSxgAQtYwAIWsIAFLGABC1jAAhawgAUsYAELWMACFrCABSxgAQtYwAIWsIAFrGZYnc8Wy+askTU9MMZbT6wWDiN6b4G1pkc3Za9FY8Ia2mDF7FihDdY+N5bdRTU9biy7I+d8bqwNKyzu4wxtr16JeLFsr5TzebGsTxaNWbFCW6wuJ5b9fQGm5w5bYQ2tsaovQG+O1ehSn5gLq9nlCqYXFtTGang/xh4P1mOnoV4EDFgEZ/MPEmqslOYY/NHJ1aZG36ywdC233x2HTlv64qelfnQgCIIgCIIgCIIgCIIgCIIgCKrSf7zIbCH2IghjAAAAAElFTkSuQmCC"
+                    alt="#"
+                  />
+                  <h3>포인트 선물하기</h3>
+                </div>
+                <div class="alternative_img">
+                  <img
+                    class="alternative_img_4"
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsBAMAAACLU5NGAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAnUExURUdwTACAxwCAyACAxgCAxwCAxgCAxQCAxv///2Cv29Tq9i2W0JHI5+KLdiwAAAAHdFJOUwCfHNROe+8zCOWdAAAD/0lEQVR42u2cQVPTQBTHS2j1Wgaw1zCIXFs45JrqINeijFwVh+HcpsmK5W5luIv4AeyMH6COXwAd/VAioZ6aze7m7b6F+f8+QOc3yeZ1895/U6sBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACASgTd5Ug4IensK1ttOHLKeROrWT0TbkleqFitC9ckvXKrhnBPUnofg4hBS6RlWs8FC1tyqzqPlUhCqdYuk5b8cgVcVvLLtc6mJZoSrYhPK/WrZs3Iiu/iJqOWaBdqtTi1hv49h/94W6S1wKolYh+XlsjavpX4nIF/VUtSuXhXvBB9v3YP/xeXlw+iEPPr/CK3Vuyn1vw3jQd+aj3k1mpW0/r8xUOt0WQ8Pp96p3Vtde3lm9aP8Q1Xnmn9zLU++qV1kluNz/zSen+rNf7kldb3mdZXr7QuPNf6AC1oQQta0IIWtKCl+lbtXqvBrRWbz+wsahXNV9Z4tQqnURtLyxGPVra9tCqd3e08cq+VrYTl0+quay3FyMGaW62jsFar6kWvlapayRIa5FqJupWkhJFrNXXCPw1XWkO9UNKBG60s1tNquNE61M1wtZxoxbpaiy600po2kYP+VlNfa9d+NzAL9bXmD8xOZ1pT99UhL6nHc39qkluRNObbJnnK+aWLsi8fm2g9mftTI7opRmKUPi2Yxp5ee51NBdPSKp5dn/z5RWIlXpuFdY+FXZpmWi3LWrGZ1q5lrdBMa9OuldmDaH2m3jfUspxASA21LMdIhvdLqwGtu6+FJe9R3erfrypv+T8xM9Q68HMHYXu/1SPdnV5Ozn6TaBm9jxXt5W+6ECReA8L6kL9Wk7z6pIQP4m1+6xtTC6JgxY8o81smaz6w3xo5JFta72ZaV0yL68BB2y0muofETcotba11F1r6/9aRk05zj2gLSKylueiDlqPhSo9iZdFraa2ueuRKS+thLN5pkWtl6rdRclyYfvqaKNbU4KVwqaXoVZcmDixoZQqH9h/vyRu5duIZnf1Qdve2S5vL1sIs252wwvFlixmbYYWvCFjUKthDK3VCbOa3KhzWQjYQWtCCFrSgBS1o3ZvziaRtNzot0iYlndaspWvjYHWVA8wXdA1wSi3CcQGllri0dbEqfuHgckw0iqLVssad0vL0WyOefpllwU+tBrdW6OXHiBKmQGcJfaaAgVnbjfuzYG2eTI1ZNWV/FEO94D7ziref9ZEy0B/X8f0jchfUhDEaJeGQLw1odg9rjF80TM1m1KwXi+nr0eXBA569YPnpyVccWuXj/YChSBxVykBY+zdUCuPVHV8v1VPoQdfhViJZ0Uj+7OwtOWH1qWGCGAAAAAAAAAAAAAAAAAAAAAAAgAJ/AbvCVxFgDQUxAAAAAElFTkSuQmCC"
+                    alt="#"
+                  />
+                  <h3>모바일 쿠폰몰</h3>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- main)section_5 -->
+      <section class="section_5">
+        <div class="event_box">
+          <article class="event_viewer_1">
+            <h4 class="viewer_top">
+              <div class="viewer_text">
+                <h3>진행이벤트</h3>
+                <div class="swiper-toolbar">
+                  <div class="swiper-pagination"></div>
+                  <span class="swiper-pagination-fraction">1 / 4</span>
+                  <button class="swiper-play-pause">
+                    <img
+                      class="play-pause-icon"
+                      src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABIAQMAAABvIyEEAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAGUExURUdwTB0gI7w34aIAAAABdFJOUwBA5thmAAAAGElEQVQoz2NgGJKA/X/j/wejLJqzhhwAANuNell3bYKaAAAAAElFTkSuQmCC"
+                      alt="#"
+                    />
+                  </button>
+                </div>
+              </div>
+            </h4>
+          </article>
+          <article class="event_viewer_2">
+            <div class="swiper-button-prev">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="#1f3f5f"
+              >
+                <path d="M400-80 0-480l400-400 71 71-329 329 329 329-71 71Z" />
+              </svg>
+            </div>
+            <div class="swiper mySwiper">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <img
+                    src="https://res.e1orangecard.com/upload/EV/bn-950-2.png"
+                    alt="#"
+                  />
+                </div>
+                <div class="swiper-slide">
+                  <img
+                    src="https://res.e1orangecard.com/upload/EV/bn-947-2.png"
+                    alt="#"
+                  />
+                </div>
+                <div class="swiper-slide">
+                  <img
+                    src="https://res.e1orangecard.com/upload/EV/bn-1049-2.png"
+                    alt="#"
+                  />
+                </div>
+                <div class="swiper-slide">
+                  <img
+                    src="https://res.e1orangecard.com/upload/EV/bn-1050-2.png"
+                    alt="#"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="swiper-button-next">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="#1f3f5f"
+              >
+                <path d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z" />
+              </svg>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <!-- bottom_section area -->
+    <section class="bottom_section">
+      <div class="end_box">
+        <article class="end_item">
+          <div class="end_item_1">
+            <img
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAACcBAMAAAC+U0vHAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAqUExURUdwTJ2dnJ6enJ+fn5+fn52dnP///6mpqbW1tefn5tvb2qmpqMXFxPX19I+iz04AAAAFdFJOUwB8zyAQ8UL8LgAAA11JREFUeNrtnE9T00AYxlvJB7Aj3J06vYMz3MvBD0BxbUrCsZFSeiwqyjHa4Q6OgxxBrXqMjjN6bB20V3TU8bu4m93Q/BtgavO81e4zXJLQ/ubdffMmm/R5c7lARqFYYpmrWCjnEloCgH1VrsXRCwynGHyJMSp4Xu57fy9rteWwXx2ijTm+w9o9dLLXj5cCvjxMuJt803zrYPRTxH4jQM/wFK/uOyhtcHhlPhR238FpMxQ4D/uBg9RTHng5SPLqNyi7xUddpjpP8h0Hq+881VWmqbCfP8n8/L5/chZ4WQ55zd/Rg9S0R36ce3LQF1WSH4EK6rZK9RV/uqtB4mPkR9oWEz7D2KrYcGFsWw16WUz3FjRsGfi6mPArjB0DZ1tIjPMGY9dFqvHMa3nI67cAMnabp5oJHnI50C5Ptjl/CO5C2Xf8SV7mF5KaTDugJLHC2WuwmhZOtlPOliOAZYszvM4YZ7+DVhYhkd1NzdZszQ7r1bOLdZBWRrpDuSOyL7NsaaZ87nHoeA/M7hOy9wnZDh3bJmSvUrK7hOfYOGrLaGxrEFYbyl5z6Oa7T8e2HTr2Dh07/hQHyY4/xQGyzd8xTU9tIWJvJ4+j5nvXoWKbJ05m7M1zXgrwctZNfzw7JvaFjxU0G8u2B+nyAOxsa8v57MgN4tjvFXWuabZmZ3uONRLf+xpWW5JaT/tQtRMRlF2L/o+r2Zqt2eNlU9YWSrbONc3W7GzZZhbrscbgy+BN5O/rhKzHhgvS6D0ddB2ayXxrtmZPGDt2jrWRbMraEluPtQnnu6fZf8PupMmFsNNV12x6NvAd1USxV3HvJHWuafZUsjNZj/0DtcXO4tm9zjXN/j/Zl/lN8F7i+h09Puo5NlZptmZPFxvv6TGVp0d6mY6g7MDLROnhkt61OpS9pbxrlJ69W9ITgERb0qu4QurRzEv/Cdqb2hTeVENd4nHVxVbO53nhRbYIvMiebz5fVFsvgLMdeLAD73nrMwT90f/t6qn0nhsy6SGe+4cd5bn3VIcHPuifwL0GfqleA6KHiQXuseAFPRaMEmMfoOyDs94SpD01/F4ixzB0wwv1EvEDt2A9VNxQ2LKtBmM0vWNy+ZJ8r0PQMwfbpoix2YnpkZQzFkogcmU22ZjKKBQB4HBPrD9BeFoIePi9oQAAAABJRU5ErkJggg=="
+              alt="#"
+            />
+          </div>
+          <div class="end_item_2 end_items">이용약관</div>
+          <div class="end_item_3 end_items">개인정보처리방침</div>
+          <div class="end_item_4 end_items">이메일무단수집거부</div>
+          <div class="end_item_5 end_items">위치기반서비스이용약관</div>
+          <div class="end_item_6 end_items">
+            <div class="end_6_select">Family Site</div>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="24px"
+              viewBox="0 -960 960 960"
+              width="24px"
+              fill="currentColor"
+            >
+              <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z" />
+            </svg>
+            <div class="end_tag_box">
+              <section class="scroller">
+                <div class="scroll_up">
+                  <span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="20px"
+                      viewBox="0 -960 960 960"
+                      width="20px"
+                      fill="black"
+                    >
+                      <path d="m288-384 192-192 192 192H288Z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="scroll_down">
+                  <span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="20px"
+                      viewBox="0 -960 960 960"
+                      width="20px"
+                      fill="black"
+                    >
+                      <path d="M480-384 288-576h384L480-384Z" />
+                    </svg>
+                  </span>
+                </div>
+              </section>
+              <section class="ally_entp_box">
+                <div class="allyentp_1 ally_entps"><span>LS전선(주)</span></div>
+                <div class="allyentp_2 ally_entps"><span>LS그룹</span></div>
+                <div class="allyentp_3 ally_entps">
+                  <span>LS ELECTRIC</span>
+                </div>
+                <div class="allyentp_4 ally_entps"><span>LS MnM</span></div>
+                <div class="allyentp_5 ally_entps">
+                  <span>LS엠트론(주)</span>
+                </div>
+                <div class="allyentp_6 ally_entps">
+                  <span>가온전선(주)</span>
+                </div>
+                <div class="allyentp_7 ally_entps"><span>(주)예스코</span></div>
+                <div class="allyentp_8 ally_entps">
+                  <span>(주)LS네트웍스</span>
+                </div>
+                <div class="allyentp_9 ally_entps"><span>LS증권</span></div>
+              </section>
+            </div>
+          </div>
+        </article>
+      </div>
+      <footer class="footer">
+        <div class="address">
+          <div class="letter_targets">
+            <p>고객센터 1688-2121</p>
+            <span></span>
+            <p>팩스 02-3441-4119</p>
+            <span></span>
+            <p>E mail webmaster@e1.co.kr</p>
+          </div>
+          <p class="address_p_1">
+            서울특별시 용산구 한강대로 92 LS용산타워 20, 21F
+          </p>
+          <p class="address_p_2">
+            copyright @ 2024 by E1 corporation. All rights reserved.
+          </p>
+        </div>
+        <div class="sns_link">
+          <span
+            ><img
+              src="data:image/png;base64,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"
+              alt="#"
+          /></span>
+          <span
+            ><img
+              src="data:image/png;base64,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"
+              alt="#"
+          /></span>
+          <span
+            ><img
+              src="data:image/png;base64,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"
+              alt="#"
+          /></span>
+        </div>
+        <div class="certified_mark">
+          <span
+            ><img
+              src="https://www.e1orangecard.com/_nuxt/img-ismsp.CzEKWLDk.png"
+              alt="#"
+          /></span>
+          <div class="mark_text">
+            <p class="mark_text_1">인증범위 : E1 오렌지카드 서비스 운영</p>
+            <p class="mark_text_1">유효기간 : 2023.10.21 ~ 2026.10.20</p>
+          </div>
+        </div>
+      </footer>
+    </section>
+    <!-- Jquery script -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      defer
+    ></script>
+    <!-- Swiper script -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"
+      defer
+    ></script>
+    <!-- Swiper JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
+      defer
+    ></script>
+    <!-- My JS -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
