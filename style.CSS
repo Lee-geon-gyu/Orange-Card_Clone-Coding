@@ -608,7 +608,7 @@ img {
 }
 
 .main_board > .section_2 > .cash_box {
-  width: 100%;
+  width: 76rem;
   padding: 2rem;
   box-sizing: border-box;
   max-width: 108rem;
@@ -619,73 +619,48 @@ img {
 
 .main_board > .section_2 > .cash_box::before {
   content: "";
-  width: 50%;
+  width: 60%;
   height: 50%;
   position: absolute;
   top: 50%;
   right: 0;
   transform: translateY(-50%);
   background-color: rgb(255, 247, 227);
+  box-shadow: -3rem 0 3rem 3rem rgb(255, 247, 227);
   z-index: 1000;
+  pointer-events: none;
 }
 
 .main_board > .section_2 > .cash_box > #cash_overwraps {
   width: 100%;
+  overflow: hidden;
   pointer-events: none;
   z-index: 50;
   transform: translateY(-50%);
   position: absolute;
   top: 50%;
+  left: 0;
 }
 
 .main_board > .section_2 > .cash_box > #cash_overwraps > .overwrap_container1 {
-  width: 100%;
+  width: max-content;
   padding: 0;
   height: 18.2rem;
   opacity: 1;
   visibility: visible;
-  transition: all 0.2s ease-in-out;
   display: flex;
   gap: 1.2rem;
   align-items: center;
-
-  -moz-transform: translateX(10%);
-  -webkit-transform: translateX(10%);
-  transform: translateX(10%);
-
-  -moz-animation: overwraps1 30s linear infinite;
-  -webkit-animation: overwraps1 30s linear infinite;
   animation: overwraps1 30s linear infinite;
-}
-
-@-moz-keyframes overwraps1 {
-  0% {
-    -moz-transform: translateX(10);
-  }
-  100% {
-    -moz-transform: translateX(-300%);
-  }
-}
-
-@-webkit-keyframes overwraps1 {
-  0% {
-    -webkit-transform: translateX(10%);
-  }
-  100% {
-    -webkit-transform: translateX(-300%);
-  }
+  will-change: transform;
 }
 
 @keyframes overwraps1 {
-  0% {
-    -moz-transform: translateX(10%);
-    -webkit-transform: translateX(10%);
-    transform: translateX(10%);
+  from {
+    transform: translateX(0);
   }
-  100% {
-    -moz-transform: translateX(-300%);
-    -webkit-transform: translateX(-300%);
-    transform: translateX(-300%);
+  to {
+    transform: translateX(calc(-50% - 0.6rem));
   }
 }
 
@@ -725,33 +700,16 @@ img {
   z-index: 10000;
   background-color: rgb(255, 247, 227);
   white-space: nowrap;
-  overflow: hidden;
+  overflow: visible;
   width: 100%;
   max-width: 100%;
   padding: 15%;
-
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 10%,
-    black 90%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 10%,
-    black 90%,
-    transparent 100%
-  );
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 .main_board > .section_2 > .cash_box > .cash_text::before {
-  content: "";
-  position: static;
-  top: 0;
-  left: 0;
-  background: linear-gradient(to right, transparent, #f8fcee);
+  content: none;
 }
 
 .main_board > .section_2 > .cash_box > .cash_text > h4 {
@@ -812,7 +770,7 @@ img {
 }
 
 .main_board > .section_3 > .membership_box {
-  width: 100%;
+  width: 76rem;
   padding: 2rem;
   box-sizing: border-box;
   max-width: 108rem;
@@ -823,23 +781,27 @@ img {
 
 .main_board > .section_3 > .membership_box::before {
   content: "";
-  width: 50%;
+  width: 60%;
   height: 50%;
   position: absolute;
   top: 50%;
   left: 0;
   transform: translateY(-50%);
   background-color: white;
+  box-shadow: 3rem 0 3rem 3rem white;
   z-index: 1000;
+  pointer-events: none;
 }
 
 .main_board > .section_3 > .membership_box > #membership_overwraps {
   width: 100%;
+  overflow: hidden;
   pointer-events: none;
   z-index: 50;
   transform: translateY(-50%);
   position: absolute;
   top: 50%;
+  left: 0;
 }
 
 .main_board
@@ -847,54 +809,24 @@ img {
   > .membership_box
   > #membership_overwraps
   > .overwrap_container2 {
-  width: 100%;
+  width: max-content;
   padding: 0;
-  overflow: hidden;
   height: auto;
   opacity: 1;
   visibility: visible;
-  transition: all 0.2s ease-in-out;
   display: flex;
   gap: 1.2rem;
   align-items: center;
-
-  -moz-transform: translateX(100%);
-  -webkit-transform: translateX(100%);
-  transform: translateX(100%);
-
-  -moz-animation: overwraps2 30s linear infinite;
-  -webkit-animation: overwraps2 30s linear infinite;
   animation: overwraps2 30s linear infinite;
-}
-
-@-moz-keyframes overwraps2 {
-  0% {
-    -moz-transform: translateX(100%);
-  }
-  100% {
-    -moz-transform: translateX(-100%);
-  }
-}
-
-@-webkit-keyframes overwraps2 {
-  0% {
-    -webkit-transform: translateX(100%);
-  }
-  100% {
-    -webkit-transform: translateX(-100%);
-  }
+  will-change: transform;
 }
 
 @keyframes overwraps2 {
-  0% {
-    -moz-transform: translateX(100%);
-    -webkit-transform: translateX(100%);
-    transform: translateX(100%);
+  from {
+    transform: translateX(0);
   }
-  100% {
-    -moz-transform: translateX(-100%);
-    -webkit-transform: translateX(-100%);
-    transform: translateX(-100%);
+  to {
+    transform: translateX(calc(-50% - 0.6rem));
   }
 }
 
@@ -934,33 +866,16 @@ img {
   z-index: 10000;
   background-color: white;
   white-space: nowrap;
-  overflow: hidden;
+  overflow: visible;
   width: 100%;
   max-width: 100%;
   padding: 15%;
-
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 10%,
-    black 90%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 10%,
-    black 90%,
-    transparent 100%
-  );
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 .main_board > .section_3 > .membership_box > .membership_text::before {
-  content: "";
-  position: static;
-  top: 0;
-  left: 0;
-  background: linear-gradient(to right, transparent, #f8fcee);
+  content: none;
 }
 
 .main_board > .section_3 > .membership_box > .membership_text > h4 {
@@ -983,6 +898,8 @@ img {
   > .membership_link_box {
   font-weight: bold;
   display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: #f1f3f5;
   color: black;
   padding: 1.4rem 1.6rem;
