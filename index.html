@@ -4,6 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>오렌지카드 모작</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="images/brand-favicon.png"
+    />
+    <script>
+      if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+        const scrollRestoration = history.scrollRestoration;
+        history.scrollRestoration = "manual";
+
+        window.addEventListener(
+          "pageshow",
+          () => {
+            requestAnimationFrame(() => {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+              history.scrollRestoration = scrollRestoration;
+            });
+          },
+          { once: true },
+        );
+      }
+    </script>
     <!-- My CSS -->
     <link rel="stylesheet" href="style.CSS" />
     <!-- Swiper link -->
@@ -22,7 +45,21 @@
             <a href="#"></a>
           </h3>
         </div>
-        <nav class="nav_box">
+        <button
+          class="menu_box"
+          type="button"
+          aria-controls="nav_box"
+          aria-expanded="false"
+          aria-label="메뉴 열기"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+        <nav class="nav_box" id="nav_box">
+          <button
+            class="menu_close"
+            type="button"
+            aria-label="메뉴 닫기"
+          ></button>
           <ul>
             <li>
               <a href="#" onclick="return false;">오렌지카드 소개</a>
@@ -336,30 +373,50 @@
             </div>
             <div class="swiper mySwiper">
               <div class="swiper-wrapper">
-                <div class="swiper-slide">
+                <picture class="swiper-slide">
+                  <source
+                    media="(width < 768px)"
+                    srcset="https://res.e1orangecard.com/upload/EV/bn-950-3.png"
+                  />
                   <img
                     src="https://res.e1orangecard.com/upload/EV/bn-950-2.png"
                     alt="#"
                   />
-                </div>
-                <div class="swiper-slide">
+                </picture>
+                <picture class="swiper-slide">
+                  <source
+                    media="(width < 768px)"
+                    srcset="https://res.e1orangecard.com/upload/EV/bn-947-3.png"
+                  />
                   <img
                     src="https://res.e1orangecard.com/upload/EV/bn-947-2.png"
                     alt="#"
                   />
-                </div>
-                <div class="swiper-slide">
+                </picture>
+                <picture class="swiper-slide">
+                  <source
+                    media="(width < 768px)"
+                    srcset="
+                      https://res.e1orangecard.com/upload/EV/bn-1049-3.png
+                    "
+                  />
                   <img
                     src="https://res.e1orangecard.com/upload/EV/bn-1049-2.png"
                     alt="#"
                   />
-                </div>
-                <div class="swiper-slide">
+                </picture>
+                <picture class="swiper-slide">
+                  <source
+                    media="(width < 768px)"
+                    srcset="
+                      https://res.e1orangecard.com/upload/EV/bn-1050-3.png
+                    "
+                  />
                   <img
                     src="https://res.e1orangecard.com/upload/EV/bn-1050-2.png"
                     alt="#"
                   />
-                </div>
+                </picture>
               </div>
             </div>
             <div class="swiper-button-next">
@@ -503,11 +560,6 @@
     <!-- Jquery script -->
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
-      defer
-    ></script>
-    <!-- Swiper script -->
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"
       defer
     ></script>
     <!-- Swiper JS -->

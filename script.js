@@ -6,28 +6,80 @@ function NavHover__init() {
     $(this).parent().parent().toggleClass("hovered");
   });
 }
-// header)nav hover background mechanism //
+// header)nav hover background and dropdown mechanism //
 function HeaderBox__init() {
   $(document).ready(function () {
-    $(".top_section > .header").mouseenter(function () {
-      $(this).find("> .bg_container").addClass("show").removeClass("hide");
+    const header = $(".top_section > .header");
+    const hoverItems = "> .bg_container, > .nav_box > ul ul";
+
+    header.mouseenter(function () {
+      $(this).find(hoverItems).addClass("show").removeClass("hide");
     });
 
-    $(".top_section > .header").mouseleave(function () {
-      $(this).find("> .bg_container").addClass("hide").removeClass("show");
+    header.mouseleave(function () {
+      $(this).find(hoverItems).addClass("hide").removeClass("show");
     });
   });
 }
-// header)nav hover dropdown keeping mechanism //
-function NavDropdown__init() {
-  $(document).ready(function () {
-    $(".top_section > .header").mouseenter(function () {
-      $(this).find("> .nav_box > ul ul").addClass("show").removeClass("hide");
-    });
+// header)mobile menu mechanism //
+function MenuBox__init() {
+  const header = document.querySelector(".top_section > .header");
+  const menuButton = header.querySelector(".menu_box");
+  const navBox = header.querySelector(".nav_box");
+  const closeButton = navBox.querySelector(".menu_close");
+  const groupList = navBox.querySelector("ul");
+  const groups = [...groupList.children];
+  const mobile = window.matchMedia("(width < 768px)");
+  const menuList = document.createElement("div");
+  menuList.className = "menu_list";
 
-    $(".top_section > .header").mouseleave(function () {
-      $(this).find("> .nav_box > ul ul").addClass("hide").removeClass("show");
+  function selectGroup(index) {
+    groups.forEach((group, groupIndex) => {
+      const selected = groupIndex === index;
+      group.classList.toggle("selected", selected);
+      menuList.children[groupIndex].setAttribute("aria-pressed", selected);
     });
+    groupList.scrollTop = 0;
+  }
+
+  groups.forEach((group, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = group.firstElementChild.textContent.trim();
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => selectGroup(index));
+    menuList.append(button);
+  });
+  navBox.prepend(menuList);
+
+  function setMenu(open) {
+    header.classList.toggle("menu_animate", mobile.matches);
+    header.classList.toggle("menu_open", open);
+    menuButton.setAttribute("aria-expanded", open);
+    menuButton.inert = open;
+    if (open) selectGroup(-1);
+  }
+
+  function closeMenu() {
+    setMenu(false);
+    menuButton.focus({ preventScroll: true });
+  }
+
+  menuButton.addEventListener("click", () => {
+    setMenu(true);
+    closeButton.focus({ preventScroll: true });
+  });
+
+  closeButton.addEventListener("click", closeMenu);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("menu_open")) {
+      closeMenu();
+    }
+  });
+
+  mobile.addEventListener("change", (event) => {
+    if (!event.matches) setMenu(false);
   });
 }
 // header)header color change mechanism //
@@ -51,35 +103,30 @@ function Observer__init() {
     const firstTextBox = document.querySelector(".title_text");
     const firstButtonBox = document.querySelector(".icon_container");
 
-    const titleLines = firstTextBox.querySelectorAll(".text_line");
-    titleLines.forEach((line, index) => {
-      setTimeout(() => {
-        line.classList.add("visible");
-      }, index * 300);
-    });
+    function showTextLines(lines, interval = 300, delay = 0) {
+      lines.forEach((line, index) => {
+        setTimeout(
+          () => {
+            line.classList.add("visible");
+          },
+          delay + index * interval,
+        );
+      });
+    }
 
-    const delay = titleLines.length * 300 + 500;
-    const buttonLines = firstButtonBox.querySelectorAll(".text_line");
-    buttonLines.forEach((line, index) => {
-      setTimeout(
-        () => {
-          line.classList.add("visible");
-        },
-        delay + index * 100,
-      );
-    });
+    const titleLines = firstTextBox.querySelectorAll(".text_line");
+    showTextLines(titleLines);
+    showTextLines(
+      firstButtonBox.querySelectorAll(".text_line"),
+      100,
+      titleLines.length * 300 + 500,
+    );
 
     const observer = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const lines = entry.target.querySelectorAll(".text_line");
-
-            lines.forEach((line, index) => {
-              setTimeout(() => {
-                line.classList.add("visible");
-              }, index * 300);
-            });
+            showTextLines(entry.target.querySelectorAll(".text_line"));
 
             observer.unobserve(entry.target);
           }
@@ -98,9 +145,17 @@ function Observer__init() {
 // section_5)slide mechanism //
 function pageSlide__init() {
   const swiper = new Swiper(".mySwiper", {
-    slidesPerView: 1,
-    spaceBetween: 30,
+    slidesPerView: "auto",
+    centeredSlides: true,
+    spaceBetween: 10,
     loop: true,
+    breakpoints: {
+      768: {
+        slidesPerView: 1,
+        centeredSlides: false,
+        spaceBetween: 30,
+      },
+    },
     autoplay: {
       delay: 5000,
       disableOnInteraction: false,
@@ -116,7 +171,7 @@ function pageSlide__init() {
     on: {
       slideChange: function () {
         const current = this.realIndex + 1;
-        const total = this.slides.length - this.loopedSlides * 0;
+        const total = this.slides.length;
         document.querySelector(".swiper-pagination-fraction").textContent =
           `${current} / ${total}`;
       },
@@ -128,8 +183,7 @@ function pageSlide__init() {
 
   const playIconSrc =
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABIBAMAAACnw650AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAbUExURUdwTBISEhYWFhMTExISEhMTExQUFBMTExISEm00mdcAAAAIdFJOUwDmGZRwv0Bdl1Zo8gAAAKZJREFUSMft1b0NwjAQhuFAAzXyAJ7Bo0QotUdgBStYurFR+AlJ4fveDgn56qd45ZydYejT53dzzAAdyk2js80RIAsE2YUgSwSp+CdS8S8k4t/Ij/8gN35FXvyKvPgvcuI3qB2/Rc34HWrF75DdCZoJGgEKILxGjUoG55TAiU/gAwewKjVqVDLYzAR2fAJXKoDLWaNGJYO3IOlHTEUvc7r2X0KfP5wHX5uOHHbAp9gAAAAASUVORK5CYII=";
-  const pauseIconSrc =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABIAQMAAABvIyEEAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAGUExURUdwTB0gI7w34aIAAAABdFJOUwBA5thmAAAAGElEQVQoz2NgGJKA/X/j/wejLJqzhhwAANuNell3bYKaAAAAAElFTkSuQmCC";
+  const pauseIconSrc = playPauseIcon.src;
 
   let isPlaying = true;
 
@@ -196,7 +250,7 @@ function BottomScrolled__init() {
 // Jquery effect movetools //
 NavHover__init();
 HeaderBox__init();
-NavDropdown__init();
+MenuBox__init();
 Observer__init();
 pageSlide__init();
 BottomDropUp__init();
